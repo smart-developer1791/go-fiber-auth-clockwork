@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clockwork — Workshop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text&display=swap");
+
+      :root {
+        --bronze: #cd7f32;
+        --copper: #b87333;
+        --gold: #ffd700;
+      }
+
+      body {
+        font-family: "Crimson Text", serif;
+        background: radial-gradient(
+          ellipse at center,
+          #2d1f1a 0%,
+          #0d0907 100%
+        );
+        min-height: 100vh;
+      }
+
+      .font-cinzel {
+        font-family: "Cinzel", serif;
+      }
+
+      .gear {
+        position: absolute;
+        border-radius: 50%;
+        border: 4px solid var(--bronze);
+        background: linear-gradient(135deg, #3d2914 0%, #1a0f08 100%);
+      }
+
+      .gear::after {
+        content: "";
+        position: absolute;
+        inset: 40%;
+        border-radius: 50%;
+        background: var(--bronze);
+      }
+
+      @keyframes rotateClockwise {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .rotate-slow {
+        animation: rotateClockwise 40s linear infinite;
+      }
+
+      .metal-header {
+        background: linear-gradient(180deg, #3d2914 0%, #2a1a10 100%);
+        border-bottom: 3px solid var(--bronze);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      }
+
+      .btn-logout {
+        background: linear-gradient(180deg, #8b0000 0%, #5c0000 100%);
+        border: 2px solid #ff4444;
+      }
+
+      .btn-logout:hover {
+        background: linear-gradient(180deg, #aa0000 0%, #700000 100%);
+        box-shadow: 0 0 15px rgba(255, 68, 68, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background Gears -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden opacity-20">
+      <div
+        class="gear rotate-slow"
+        style="width: 400px; height: 400px; right: -150px; top: 20%"
+      ></div>
+      <div
+        class="gear rotate-slow"
+        style="
+          width: 300px;
+          height: 300px;
+          left: -100px;
+          bottom: 10%;
+          animation-direction: reverse;
+        "
+      ></div>
+    </div>
+
+    <!-- Header -->
+    <header class="metal-header relative z-10">
+      <div
+        class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">⚙️</span>
+          <h1 class="font-cinzel text-xl text-amber-400 tracking-wider">
+            CLOCKWORK WORKSHOP
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-6">
+          <span class="hidden md:block text-amber-200/70 text-sm"> 🔧 {{.email}} </span>
+          <form action="/logout" method="POST">
+            <button
+              type="submit"
+              class="btn-logout px-5 py-2 rounded-lg font-cinzel text-sm text-white tracking-wider transition-all duration-300"
+            >
+              DISENGAGE
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-6xl mx-auto px-6 py-20">
+      <div class="text-center">
+        <div
+          class="inline-block p-12 rounded-2xl border-2 border-amber-700/30 bg-black/20"
+        >
+          <div class="text-6xl mb-6">⚙️</div>
+          <h2 class="font-cinzel text-2xl text-amber-400 mb-4">
+            Workshop Initialized
+          </h2>
+          <p class="text-amber-200/50 max-w-md">
+            The mechanism is operational. Your clockwork credentials have been
+            verified. All gears are turning in perfect synchronization.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="fixed bottom-0 left-0 right-0 p-4 text-center text-amber-700/50 text-xs font-cinzel"
+    >
+      CLOCKWORK AUTHENTICATION ENGINE v1.0 — ALL MECHANISMS OPERATIONAL
+    </footer>
+  </body>
+</html>

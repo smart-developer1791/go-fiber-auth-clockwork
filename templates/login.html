@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clockwork Auth — Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital@0;1&display=swap");
+
+      :root {
+        --bronze: #cd7f32;
+        --copper: #b87333;
+        --gold: #ffd700;
+        --dark-steel: #1a1a2e;
+        --brass: #b5a642;
+      }
+
+      body {
+        font-family: "Crimson Text", serif;
+        background: radial-gradient(
+          ellipse at center,
+          #2d1f1a 0%,
+          #0d0907 100%
+        );
+        overflow-x: hidden;
+      }
+
+      .font-cinzel {
+        font-family: "Cinzel", serif;
+      }
+
+      .gear {
+        position: absolute;
+        border-radius: 50%;
+        border: 4px solid var(--bronze);
+        background: linear-gradient(135deg, #3d2914 0%, #1a0f08 100%);
+        box-shadow:
+          inset 0 0 20px rgba(205, 127, 50, 0.3),
+          0 0 15px rgba(205, 127, 50, 0.2);
+      }
+
+      .gear::before {
+        content: "";
+        position: absolute;
+        inset: 15%;
+        border-radius: 50%;
+        border: 3px solid var(--copper);
+        background: radial-gradient(circle, #2a1a10 0%, #0d0705 100%);
+      }
+
+      .gear::after {
+        content: "";
+        position: absolute;
+        inset: 40%;
+        border-radius: 50%;
+        background: var(--bronze);
+        box-shadow: 0 0 10px var(--gold);
+      }
+
+      .gear-teeth {
+        position: absolute;
+        inset: -8px;
+        border-radius: 50%;
+        background: repeating-conic-gradient(
+          from 0deg,
+          var(--bronze) 0deg 10deg,
+          transparent 10deg 20deg
+        );
+        mask: radial-gradient(
+          circle,
+          transparent 45%,
+          black 46%,
+          black 54%,
+          transparent 55%
+        );
+        -webkit-mask: radial-gradient(
+          circle,
+          transparent 45%,
+          black 46%,
+          black 54%,
+          transparent 55%
+        );
+      }
+
+      @keyframes rotateClockwise {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes rotateCounter {
+        from {
+          transform: rotate(360deg);
+        }
+        to {
+          transform: rotate(0deg);
+        }
+      }
+
+      .rotate-cw {
+        animation: rotateClockwise 20s linear infinite;
+      }
+      .rotate-ccw {
+        animation: rotateCounter 15s linear infinite;
+      }
+      .rotate-cw-slow {
+        animation: rotateClockwise 30s linear infinite;
+      }
+      .rotate-ccw-fast {
+        animation: rotateCounter 10s linear infinite;
+      }
+
+      .steam {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 50%;
+        filter: blur(2px);
+        animation: steamRise 3s ease-out infinite;
+      }
+
+      @keyframes steamRise {
+        0% {
+          opacity: 0.8;
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-100px) scale(3);
+        }
+      }
+
+      .metal-plate {
+        background: linear-gradient(
+          145deg,
+          #4a3728 0%,
+          #2a1a10 50%,
+          #1a0f08 100%
+        );
+        border: 4px solid var(--bronze);
+        box-shadow:
+          inset 0 2px 4px rgba(255, 215, 0, 0.2),
+          inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+          0 10px 40px rgba(0, 0, 0, 0.8),
+          0 0 60px rgba(205, 127, 50, 0.15);
+      }
+
+      .rivet {
+        width: 12px;
+        height: 12px;
+        background: radial-gradient(
+          circle at 30% 30%,
+          var(--gold),
+          var(--bronze),
+          #5a3d1a
+        );
+        border-radius: 50%;
+        box-shadow:
+          inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+          0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .input-steam {
+        background: linear-gradient(180deg, #1a0f08 0%, #2a1a10 100%);
+        border: 2px solid var(--copper);
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+      }
+
+      .input-steam:focus {
+        border-color: var(--gold);
+        box-shadow:
+          inset 0 2px 8px rgba(0, 0, 0, 0.6),
+          0 0 15px rgba(255, 215, 0, 0.3);
+      }
+
+      .btn-brass {
+        background: linear-gradient(
+          180deg,
+          var(--brass) 0%,
+          var(--bronze) 50%,
+          #8b6914 100%
+        );
+        border: 2px solid var(--gold);
+        box-shadow:
+          inset 0 1px 2px rgba(255, 255, 255, 0.3),
+          0 4px 15px rgba(0, 0, 0, 0.5);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .btn-brass:hover {
+        background: linear-gradient(
+          180deg,
+          var(--gold) 0%,
+          var(--brass) 50%,
+          var(--bronze) 100%
+        );
+        box-shadow:
+          inset 0 1px 2px rgba(255, 255, 255, 0.4),
+          0 4px 20px rgba(255, 215, 0, 0.4);
+      }
+
+      .btn-brass:active {
+        transform: translateY(2px);
+        box-shadow:
+          inset 0 2px 4px rgba(0, 0, 0, 0.4),
+          0 2px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      .pendulum {
+        position: absolute;
+        transform-origin: top center;
+        animation: swing 2s ease-in-out infinite;
+      }
+
+      @keyframes swing {
+        0%,
+        100% {
+          transform: rotate(-15deg);
+        }
+        50% {
+          transform: rotate(15deg);
+        }
+      }
+
+      .pipe {
+        background: linear-gradient(
+          90deg,
+          #2a1a10 0%,
+          var(--copper) 20%,
+          var(--bronze) 50%,
+          var(--copper) 80%,
+          #2a1a10 100%
+        );
+        border-radius: 10px;
+      }
+
+      .pressure-gauge {
+        background: radial-gradient(circle, #1a0f08 0%, #0d0705 100%);
+        border: 3px solid var(--bronze);
+        box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+      }
+
+      .gauge-needle {
+        transform-origin: bottom center;
+        animation: gaugeMove 4s ease-in-out infinite;
+      }
+
+      @keyframes gaugeMove {
+        0%,
+        100% {
+          transform: rotate(-30deg);
+        }
+        50% {
+          transform: rotate(30deg);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen flex items-center justify-center p-4"
+    x-data="loginApp()"
+  >
+    <!-- Background Gears -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <!-- Large Gear Left -->
+      <div
+        class="gear rotate-cw-slow"
+        style="width: 300px; height: 300px; left: -100px; top: 20%"
+      >
+        <div class="gear-teeth"></div>
+      </div>
+
+      <!-- Medium Gear Top Right -->
+      <div
+        class="gear rotate-ccw"
+        style="width: 200px; height: 200px; right: -50px; top: -50px"
+      >
+        <div class="gear-teeth"></div>
+      </div>
+
+      <!-- Small Gear Bottom -->
+      <div
+        class="gear rotate-cw"
+        style="width: 150px; height: 150px; left: 20%; bottom: -30px"
+      >
+        <div class="gear-teeth"></div>
+      </div>
+
+      <!-- Medium Gear Right -->
+      <div
+        class="gear rotate-ccw-fast"
+        style="width: 180px; height: 180px; right: 10%; bottom: 20%"
+      >
+        <div class="gear-teeth"></div>
+      </div>
+
+      <!-- Small Gear Top Left -->
+      <div
+        class="gear rotate-cw"
+        style="width: 100px; height: 100px; left: 15%; top: 10%"
+      >
+        <div class="gear-teeth"></div>
+      </div>
+
+      <!-- Pipes -->
+      <div class="pipe absolute w-8 h-48 left-8 top-1/4"></div>
+      <div class="pipe absolute w-48 h-8 right-0 top-1/3"></div>
+      <div class="pipe absolute w-8 h-32 right-16 bottom-1/4"></div>
+
+      <!-- Steam Particles -->
+      <template x-for="i in 12">
+        <div
+          class="steam"
+          :style="`left: ${10 + Math.random() * 80}%; bottom: ${Math.random() * 30}%; animation-delay: ${Math.random() * 3}s;`"
+        ></div>
+      </template>
+
+      <!-- Pendulum -->
+      <div class="pendulum absolute right-24 top-0">
+        <div
+          class="w-1 h-40 bg-gradient-to-b from-amber-700 to-amber-900 mx-auto"
+        ></div>
+        <div
+          class="w-16 h-16 rounded-full mx-auto -mt-2"
+          style="
+            background: radial-gradient(
+              circle at 30% 30%,
+              var(--gold),
+              var(--bronze),
+              #3d2914
+            );
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+          "
+        ></div>
+      </div>
+    </div>
+
+    <!-- Login Form -->
+    <div
+      class="metal-plate rounded-2xl p-8 w-full max-w-md relative z-10 transform hover:scale-[1.02] transition-transform duration-500"
+    >
+      <!-- Corner Rivets -->
+      <div class="absolute top-4 left-4 rivet"></div>
+      <div class="absolute top-4 right-4 rivet"></div>
+      <div class="absolute bottom-4 left-4 rivet"></div>
+      <div class="absolute bottom-4 right-4 rivet"></div>
+
+      <!-- Pressure Gauge -->
+      <div
+        class="absolute -top-8 left-1/2 -translate-x-1/2 pressure-gauge w-16 h-16 rounded-full flex items-center justify-center"
+      >
+        <div class="gauge-needle w-1 h-6 bg-red-500 rounded-full"></div>
+        <div class="absolute w-3 h-3 bg-amber-700 rounded-full"></div>
+      </div>
+
+      <!-- Header -->
+      <div class="text-center mb-8 mt-4">
+        <h1
+          class="font-cinzel text-3xl font-bold text-amber-400 tracking-wider mb-2"
+          style="text-shadow: 0 0 20px rgba(255, 215, 0, 0.5)"
+        >
+          ⚙️ CLOCKWORK
+        </h1>
+        <p class="text-amber-200/60 text-sm tracking-widest uppercase">
+          Authentication Engine
+        </p>
+      </div>
+
+      <!-- Form -->
+      <form @submit.prevent="handleLogin" class="space-y-6">
+        <!-- Email Field -->
+        <div class="space-y-2">
+          <label class="block text-amber-300 text-sm font-cinzel tracking-wide"
+            >ELECTRONIC MAIL</label
+          >
+          <div class="relative">
+            <input
+              type="email"
+              x-model="form.email"
+              @blur="validateField('email')"
+              class="input-steam w-full px-4 py-3 rounded-lg text-amber-100 placeholder-amber-700/50 focus:outline-none transition-all duration-300"
+              :class="{'border-red-500': errors.email, 'border-green-500': validated.email}"
+              placeholder="inventor@clockwork.io"
+            />
+            <div class="absolute right-3 top-1/2 -translate-y-1/2">
+              <span x-show="validated.email" class="text-green-400">✓</span>
+              <span x-show="errors.email" class="text-red-400">✗</span>
+            </div>
+          </div>
+          <p
+            x-show="errors.email"
+            x-text="errors.email"
+            class="text-red-400 text-xs mt-1"
+          ></p>
+        </div>
+
+        <!-- Password Field -->
+        <div class="space-y-2">
+          <label class="block text-amber-300 text-sm font-cinzel tracking-wide"
+            >SECRET KEY</label
+          >
+          <div class="relative">
+            <input
+              :type="showPassword ? 'text' : 'password'"
+              x-model="form.password"
+              class="input-steam w-full px-4 py-3 rounded-lg text-amber-100 placeholder-amber-700/50 focus:outline-none transition-all duration-300"
+              :class="{'border-red-500': errors.password}"
+              placeholder="••••••••"
+            />
+            <button
+              type="button"
+              @click="showPassword = !showPassword"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-amber-500 hover:text-amber-300 transition-colors"
+            >
+              <span x-text="showPassword ? '👁️' : '👁️‍🗨️'"></span>
+            </button>
+          </div>
+          <p
+            x-show="errors.password"
+            x-text="errors.password"
+            class="text-red-400 text-xs mt-1"
+          ></p>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          :disabled="loading"
+          class="btn-brass w-full py-4 rounded-lg font-cinzel text-lg tracking-wider text-amber-900 font-bold transition-all duration-300 disabled:opacity-50"
+        >
+          <span x-show="!loading">⚙️ ENGAGE MECHANISM</span>
+          <span x-show="loading" class="flex items-center justify-center gap-2">
+            <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24">
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+                fill="none"
+              />
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+              />
+            </svg>
+            CALIBRATING...
+          </span>
+        </button>
+      </form>
+
+      <!-- Demo Credentials -->
+      <div class="mt-6 p-4 rounded-lg bg-black/30 border border-amber-700/30">
+        <p class="text-amber-400/80 text-xs font-cinzel text-center mb-2">
+          DEMONSTRATION CREDENTIALS
+        </p>
+        <p class="text-amber-200/60 text-xs text-center">
+          📧 demo@clockwork.io<br />
+          🔑 clockwork2024
+        </p>
+      </div>
+
+      <!-- Register Link -->
+      <div class="mt-6 text-center">
+        <p class="text-amber-200/50 text-sm">
+          New to the workshop?
+          <a
+            href="/register"
+            class="text-amber-400 hover:text-amber-300 transition-colors font-cinzel"
+          >
+            Forge New Account →
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      function loginApp() {
+        return {
+          form: { email: "", password: "" },
+          errors: {},
+          validated: {},
+          loading: false,
+          showPassword: false,
+
+          async validateField(field) {
+            if (field === "email" && this.form.email) {
+              const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+              if (!emailRegex.test(this.form.email)) {
+                this.errors.email = "Invalid email format";
+                this.validated.email = false;
+              } else {
+                delete this.errors.email;
+                this.validated.email = true;
+              }
+            }
+          },
+
+          async handleLogin() {
+            this.loading = true;
+            this.errors = {};
+
+            try {
+              const formData = new FormData();
+              formData.append("email", this.form.email);
+              formData.append("password", this.form.password);
+
+              const response = await fetch("/api/login", {
+                method: "POST",
+                body: formData,
+              });
+
+              const data = await response.json();
+
+              if (data.success) {
+                window.location.href = data.redirect;
+              } else if (data.errors) {
+                data.errors.forEach((err) => {
+                  this.errors[err.field] = err.message;
+                });
+              }
+            } catch (error) {
+              this.errors.email = "Connection error. Please try again.";
+            } finally {
+              this.loading = false;
+            }
+          },
+        };
+      }
+    </script>
+  </body>
+</html>
